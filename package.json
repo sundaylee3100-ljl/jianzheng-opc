@@ -1,0 +1,9 @@
+{
+  "name": "jianzheng-opc",
+  "version": "1.0.0",
+  "private": true,
+  "type": "commonjs",
+  "scripts": {
+    "test": "node tests/check.js"
+  }
+}

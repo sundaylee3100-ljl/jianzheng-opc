@@ -1,0 +1,13 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>简证 · 初赛材料</title><link rel="stylesheet" href="app.css"><style>main{max-width:950px}h2{margin-top:24px}article{margin:15px 0}article a{display:inline-block;padding:7px 18px 7px 0}video{display:block;width:100%;background:#0B3538;border-radius:12px}p{line-height:1.9}#summary{margin-top:26px}</style></head><body>
+<header><div class="bar"><div><b class="logo">简证</b><span class="tag">开放引力 OPC 盐城站</span></div><a href="./">打开核对工作台 ↗</a></div></header>
+<main><section id="summary"><div><div class="over">个人参赛　初赛材料</div><h1>招生简章年度变更核对助手</h1><div id="sub">按页核对原句，查清收费范围，再决定哪些变化能告诉家长。</div></div></section>
+<article><a href="材料/简证初赛.pptx" download>下载 8 页 PPT</a><a href="材料/简证初赛.pdf" target="_blank">在线阅读 PDF</a><a href="./">在线试用</a><a href="材料/家长说明.pdf">家长版样张</a><a href="https://github.com/sundaylee3100-ljl/jianzheng-opc/archive/refs/heads/main.zip">下载完整项目 ZIP</a></article>
+<h2 id="demo">49 秒实机演示</h2><p>先看自编的两组学费，再看盐城工学院的公开简章。最后一段保留微调模型的保险费错例。</p>
+<video controls preload="metadata" playsinline poster="材料/工作台.jpg" src="材料/demo.mp4">请直接下载视频。</video><p><a href="材料/demo.mp4" download>下载带字幕的无声视频</a></p>
+<h2>逐项复核</h2><article>
+<p>两组简章均为自编，页码从 1 开始。每张差异表保留旧值、新值、单位、原文、出处和初始复核状态。</p>
+<p><a href="样本/A-2025.pdf">A 旧版</a><a href="样本/A-2026.pdf">A 新版</a><a href="材料/A-差异表.csv">A 周期改变</a><br><a href="样本/B-2025.pdf">B 旧版</a><a href="样本/B-2026.pdf">B 新版</a><a href="材料/B-差异表.csv">B 同周期涨价</a></p>
+<a href="材料/C-差异表.csv">C 盐城公开简章对照</a><a href="材料/D-差异表.csv">D 保险费反例</a><a href="材料/测试记录.csv">35 项检查记录</a></article>
+<h2>模型与来源</h2><article><p>微调后的中文 Tiny BERT 在本机试判收费范围，模型没有发布权限。OpenCSG 配对脚本已完成离线测试，真实网关调用和成本待复赛前验证。</p>
+<a href="model/metrics.json">30 条分类结果</a><a href="model/train.log">训练日志</a><a href="https://github.com/sundaylee3100-ljl/jianzheng-opc">完整代码、模型与复现说明</a></article>
+<footer>依据公开简章及虚构样本制作。仅作核对工具演示，非招生通知。</footer></main></body></html>
