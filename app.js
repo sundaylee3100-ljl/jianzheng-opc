@@ -34,6 +34,7 @@ function draw(){
  $('proof').innerHTML='<h2>'+r.key+'<span class="status '+(r.block?'danger':'')+'">'+r.label+'</span></h2><p class="why '+(r.block?'block':'')+'">'+esc(r.why)+'</p>'+
  [r.a,r.b].map((a,i)=>a.length?a.map(rec=>'<blockquote><small>'+esc(current.years[i])+' 年　'+rec.loc+'</small>'+esc(rec.raw).replace(/每学期|每学年|\/年|\d+(?:\.\d+)?万?元|当年国际学生|保险费用/g,v=>'<mark>'+v+'</mark>')+'</blockquote>').join(''):'<blockquote><small>'+esc(current.years[i])+' 年</small>未找到对应原文</blockquote>').join('')+
  '<div id="ai"><button class="try" id="model">微调模型试判收费范围 ↗</button><small>本地 Tiny BERT 仅作提示，金额由程序核算。</small></div>'+
+ ((cid===0||cid===1)&&r.key==='境内学费'?'<a style="display:inline-block;margin:3px 0 8px;font-size:14px" href="materials.html#gateway" target="_blank" rel="noopener">查看 '+('AB'[cid])+' 组 OpenCSG 实测记录 ↗</a>':'')+
  '<div class="actions"><button data-status="'+(r.state==='暂缓'?'未复核':'暂缓')+'">'+(r.state==='暂缓'?'恢复复核':'暂缓')+'</button><button class="main" '+(r.block?'disabled':'')+' data-status="'+(r.state==='已确认'?'未复核':'已确认')+'">'+(r.block?'需补证':r.state==='已确认'?'撤销确认':'确认此项')+'</button></div>'
  $('model').onclick=()=>tryModel((r.b[0]||r.a[0]).raw)
 }
@@ -91,7 +92,7 @@ $('input').onclick=()=>{
   pick(-1,{name,years,docs});$('dlg').close()
  }
 }
-$('help').onclick=()=>pop('<h2>先试两组学费，再查盐城原文</h2><p>在 A 中查看周期不同的学费，试试能否确认。切换到 B，读完两版证据，再点“确认此项”和“预览家长版”。</p><p>C 提供盐城工学院两年简章的原文链接。D 保留了模型误判的保险费案例，点保险费一行再试判。模型的建议不能代替人工确认。</p><p>“内部清单”会导出全部已识别条款。尚未归类的原文会另外列在表下，请人工检查。原型适合单项目、逐行列出的条款，不能穷尽复杂表格或跨页脚注。</p><p><a href="样本/B-2025.pdf">下载 B 旧版</a>　　 <a href="样本/B-2026.pdf">下载 B 新版</a>　　 <a href="材料/家长说明.pdf">家长版示例</a></p><p class="muted">初赛原型使用本地微调模型。OpenCSG 对齐接口在参赛包内，尚未在主账号做付费调用。</p>')
+$('help').onclick=()=>pop('<h2>先试两组学费，再查盐城原文</h2><p>在 A 中查看周期不同的学费，试试能否确认。切换到 B，读完两版证据，再点“确认此项”和“预览家长版”。</p><p>C 提供盐城工学院两年简章的原文链接。D 保留了模型误判的保险费案例，点保险费一行再试判。模型的建议不能代替人工确认。</p><p>“内部清单”会导出全部已识别条款。尚未归类的原文会另外列在表下，请人工检查。原型适合单项目、逐行列出的条款，不能穷尽复杂表格或跨页脚注。</p><p><a href="样本/B-2025.pdf">下载 B 旧版</a>　　 <a href="样本/B-2026.pdf">下载 B 新版</a>　　 <a href="材料/家长说明.pdf">家长版示例</a></p><p class="muted">网页只在本机处理导入内容。独立脚本已通过 OpenCSG 网关核验 A、B 两组自编简章。<a href="materials.html#gateway" target="_blank" rel="noopener">查看原句、用量与账单</a></p>')
 function load(src){return new Promise((resolve,reject)=>{const s=document.createElement('script');s.src=src;s.onload=resolve;s.onerror=reject;document.head.append(s)})}
 async function tryModel(raw){
  pop('<h2>微调模型试判</h2><p>判断一句话讲的是境内学费、境外学费还是其他条款。最多取前 62 个非空字符。</p><textarea id="sentence" aria-label="试判原文">'+esc(raw)+'</textarea><button class="main" id="infer" disabled>试判</button> <button id="bad">载入保险费反例</button><hr><div id="answer">正在加载本机推理所需的模型文件，首次约 17 MB…</div><p class="muted">PAI BERT Tiny 中文版。自编留出题中，冻结编码器判对 20/30，继续微调后判对 26/30。模型只提示范围，不参与发布决定。</p>')

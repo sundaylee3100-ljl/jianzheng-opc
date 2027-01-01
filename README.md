@@ -1,6 +1,6 @@
 # 简证　招生简章年度变更核对助手
 
-[打开在线工作台](https://sundaylee3100-ljl.github.io/jianzheng-opc/)　·　[73 秒中文讲解](材料/demo.mp4)　·　[8 页初赛 PPT](材料/简证初赛.pptx)　·　[家长说明样张](材料/家长说明.pdf)　·　[完整材料](材料/)
+[打开在线工作台](https://sundaylee3100-ljl.github.io/jianzheng-opc/)　·　[73 秒中文讲解](材料/demo.mp4)　·　[8 页初赛 PPT](材料/简证初赛.pptx)　·　[家长说明样张](材料/家长说明.pdf)　·　[OpenCSG 实测与账单](https://sundaylee3100-ljl.github.io/jianzheng-opc/materials.html#gateway)　·　[完整材料](材料/)
 
 **每学期 4 万元变成每学年 8 万元，学费翻倍了吗？** 招生老师要先查每学年缴费几次。简证把两版原句、页码、币种、周期和适用范围放在一起，帮助老师决定哪些信息可以发给家长。
 
@@ -33,11 +33,20 @@
 
 可查看[模型输入、真值与两次输出](model/metrics.json)、[训练记录](model/train.log)、[训练脚本](model/train.py)。使用 Python 3.12、PyTorch 2.12.1 CPU 和 NumPy，下载原模型的 vocab.txt、pytorch_model.bin 到 model/bert 子目录，切到 model 目录运行 `python train.py` 即可复现。采用逐字词表、均值池化、三分类头，输出只保留前 64 个位置嵌入，float32 打包。浏览器实现使用 GELU 近似，留出集 30 条预测与训练端一致。
 
-## OpenCSG 调用方案
+## OpenCSG 两组实测
 
-已实现独立 Node.js 脚本，按[网关文档](https://www.opencsg.com/docs/inferencefinetune/model_api_quickstart)拟接入 [OpenCSG 模型市场](https://opencsg.com/model_services)的 `deepseek-v4.1-flash-1017`。赛前需核对项目主账号可用模型、券种和实名状态。初赛阶段只在本机验证了请求构造、错误页码和伪造原文拦截，未产生真实网关调用记录。
+2027 年 1 月 1 日北京时间 10 时 54 分，项目主账号通过 [OpenCSG 网关](https://opencsg.com/docs/inferencefinetune/model_api_quickstart)调用 `deepseek-v4.1-flash-1017`。程序按页发送两组虚构简章。模型只配对境内学费的原句和页码，程序逐字查回原页，核对收费范围、单位与金额。两次请求均返回 HTTP 200，四条原句和所在页均吻合。
 
-在已配置环境变量 OPENCSG_API_KEY 的可信终端运行 `node opencsg.js A` 或 `node opencsg.js B`。每次仅提交一组内置虚构材料，可能产生费用。请勿将密钥放进网页、仓库或截图。网关配对两版境内学费并返回页码与原句，脚本逐页验真后调用规则，输出状态、耗时和用量，不输出账户与密钥。网页当前不连接该脚本。模型市场 2027 年 1 月 1 日显示每百万词元人民币输入 1.10 元、缓存命中 0.02 元、输出 4.40 元。估算示例为 5,000 个未命中输入、500 个输出，约 0.0077 元，实际按平台档位和账单核验。
+| 组别 | 旧版第 2 页 | 新版第 3 页 | 程序核算 | 输入 / 输出词元 | 耗时 |
+| --- | --- | --- | --- | --- | --- |
+| A | 每学期 4 万元 | 每学年 8 万元 | 待核查，先问每年缴几次 | 248 / 98 | 2.302 秒 |
+| B | 每学年 8 万元 | 每学年 8.4 万元 | 每学年增加 4,000 元，涨幅 5% | 257 / 96 | 0.880 秒 |
+
+[平台用量](材料/用量凭证.png)共 699 个词元，114 个推理词元已包含在 194 个输出中。缓存命中为零。按测试时[模型市场](https://opencsg.com/model_services)的忙时单价，每百万输入 2.20 元、输出 8.80 元，分别复算为 0.001408 元和 0.0014102 元。[日账单](材料/费用凭证.png)合计 0.0028182 元，优惠券抵扣相同金额，现金支出 0 元。逐次费用为复算值。原脚本按默认价估算会少计一半，已改为按北京时间分档，后续以实时平台账单为准。
+
+- **免密钥复核**　打开[实测页](https://sundaylee3100-ljl.github.io/jianzheng-opc/materials.html#gateway)点“重新核对原句和费用”，或运行 `node tests/verify-gateway.js`。两者都读取[脱敏记录](材料/OpenCSG实测.json)，用同一套规则重新核对引文、判断、用量和金额。离线测试还检查改错页码、误报涨幅和费用不符等情形。复算可以查验留存数据的一致性，实际扣费见截图。
+- **重新调用会计费**　在已配置 `OPENCSG_API_KEY` 的可信终端运行 `node opencsg.js A` 或 `node opencsg.js B`。每条命令仅向网关发送一组内置样本。先核对账户授权、模型及计费规则。请勿将密钥写入网页、仓库或截图。
+- **验证边界**　独立脚本验证两组自编简章，不能据此推断对真实学校资料的准确率。公开工作台不会把用户导入的内容发给网关。
 
 ## 来源与贡献
 

@@ -1,0 +1,86 @@
+{
+  "scope": "项目主账号经 OpenCSG 网关处理两组虚构样本。evidence 是模型返回并已核对的原句和页码，result 为程序判断。utc 为响应记录时间，ms 为端到端耗时。",
+  "pricing": "逐次 estimatedCNY 根据用量和测试当时忙时价格复算，每百万输入 2.20 元、命中 0.04 元、输出 8.80 元。reasoning 已含在 out 内。bill 为平台当天该模型账单的脱敏摘录。",
+  "calls": [
+    {
+      "utc": "2027-01-01T02:54:15.262Z",
+      "http": 200,
+      "sample": "A",
+      "model": "deepseek-v4.1-flash-1017",
+      "responseModel": "deepseek-v4.1-flash-1017",
+      "ms": 2302,
+      "input": 248,
+      "out": 98,
+      "hit": 0,
+      "reasoning": 59,
+      "finish": "stop",
+      "verified": true,
+      "evidence": {
+        "old": {
+          "page": 2,
+          "quote": "国内学费：每学期人民币4万元。"
+        },
+        "new": {
+          "page": 3,
+          "quote": "国内学费：每学年人民币8万元。"
+        }
+      },
+      "result": {
+        "label": "待核查",
+        "block": true,
+        "why": "计费周期不同。先核对每学年缴费次数，不能直接判断涨跌。"
+      },
+      "tariff": "忙时",
+      "estimatedCNY": 0.001408
+    },
+    {
+      "utc": "2027-01-01T02:54:16.149Z",
+      "http": 200,
+      "sample": "B",
+      "model": "deepseek-v4.1-flash-1017",
+      "responseModel": "deepseek-v4.1-flash-1017",
+      "ms": 880,
+      "input": 257,
+      "out": 96,
+      "hit": 0,
+      "reasoning": 55,
+      "finish": "stop",
+      "verified": true,
+      "evidence": {
+        "old": {
+          "page": 2,
+          "quote": "国内学费：每学年人民币8万元。"
+        },
+        "new": {
+          "page": 3,
+          "quote": "国内学费：每学年人民币8.4万元。"
+        }
+      },
+      "result": {
+        "label": "增加",
+        "block": false,
+        "why": "每学年增加4,000 元，幅度 5%。"
+      },
+      "tariff": "忙时",
+      "estimatedCNY": 0.0014102
+    }
+  ],
+  "bill": {
+    "date": "2027-01-01",
+    "timeZone": "Asia/Shanghai",
+    "model": "deepseek-v4.1-flash-1017",
+    "input": 505,
+    "out": 194,
+    "reasoning": 114,
+    "hit": 0,
+    "totalTokens": 699,
+    "totalCNY": 0.0028182,
+    "couponCNY": 0.0028182,
+    "cashCNY": 0,
+    "balanceCNY": 0
+  },
+  "proof": [
+    "费用凭证.png",
+    "用量凭证.png"
+  ]
+}
